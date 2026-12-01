@@ -22,8 +22,11 @@ The top priorities would be data backup verification, search improvements, and m
 support.
 
 ## Installation
-If you have an Android device, you can install the apk from the releases section. 
-You'll need to enable sideloading in order to do so.
+If you have an Android device running Android 11+, you can download and install the latest apk
+from the releases section.
+
+Signing Certificate SHA-256: `6d4c0cd7a8b26d93b6ebfbb0dc833c9177ab762032f0bc2b39d200a987813116`
+<br>
 
 I plan on releasing a build on Google Play if enough people are interested.
 That's why you'll find a [privacy.html](privacy.html) in the project directory.

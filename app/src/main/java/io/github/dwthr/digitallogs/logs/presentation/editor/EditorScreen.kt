@@ -36,7 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -407,9 +407,9 @@ private fun LogNoteEditorScreen(
 				val isSelected = logEntry in state.loadState.selectedEntries
 				val isExpanded = logEntry == state.loadState.expandedEntry
 				val isSelectionEmpty by remember(state.loadState.selectedEntries) {
-					derivedStateOf { state.loadState.selectedEntries.isEmpty() }
+					computedStateOf { state.loadState.selectedEntries.isEmpty() }
 				}
-				val entriesCount by remember { derivedStateOf {
+				val entriesCount by remember { computedStateOf {
 					state.loadState.logEntries.size
 				} }
 				EditorEntryItem(

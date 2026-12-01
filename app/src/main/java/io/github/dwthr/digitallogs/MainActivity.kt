@@ -13,7 +13,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.EaseInOutExpo
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -89,7 +88,7 @@ import io.github.dwthr.digitallogs.proto.AppPreferences
 //FIXME: Double tapping nav item creates blank page and requires double back
 //TODO: Move log editor to separate activity? (can also override onDestroy + onStop to save state. Lackner says onPause()?)
 //TODO: Read: https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data
-//TODO: Sharing convert to text or json
+//TODO: Sharing convert to text or JSON
 //TODO: search between timestamped logs (ex: log entries between 01-01-2026 to 01-01-2027)
 //TODO: catch migration db crash and offer to export data and report to developer
 //FIXME: w: [ksp] ..AppDatabase.kt:37: Schema export directory was not provided to the annotation processor so Room cannot export the schema. You can either provide `room.schemaLocation` annotation processor argument by applying the Room Gradle plugin (id 'androidx.room') OR set exportSchema to false.
@@ -117,6 +116,8 @@ import io.github.dwthr.digitallogs.proto.AppPreferences
 //TODO: Class that decides screen background/card colors based on pane type?
 //TODO: Better consolidate title validation
 //TODO: Check new *ToggleButtonDefaults
+//TODO: Review https://developer.android.com/agents/skills/jetpack-compose/jetpack-compose-performance/references/
+//TODO: Check new appstate api
 
 val Context.dataStore: DataStore<AppPreferences> by dataStore( //TODO: Move elsewhere?
 	fileName = Preferences.PREFS_NAME,
@@ -143,7 +144,7 @@ class MainActivity : ComponentActivity() {
 			(mainActivityViewModel::micPermissionGranted)(isGranted)
 		}
 	)
-	@OptIn(ExperimentalAnimationApi::class, ExperimentalMaterial3AdaptiveApi::class)
+	@OptIn(ExperimentalMaterial3AdaptiveApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -240,7 +241,7 @@ class MainActivity : ComponentActivity() {
 					        sharedTransitionScope = this,
 					        sceneStrategies = listOf(listDetailStrategy, dialogSceneStrategy),
 					        entryProvider = entryProvider {
-						        entry<Routes.Home> { routeArgs ->
+						        entry<Routes.Home> {
 							        HomeScreenRoot(
 								        onClickCreateCategory = { //TODO: container transform
 									        rootBackStack.add(Routes.CategoryCreator) //TODO: When API = 35, addLast()
@@ -284,7 +285,7 @@ class MainActivity : ComponentActivity() {
 						        }
 						        entry<Routes.CategoryCreator>(
 									metadata = DialogSceneStrategy.dialog()
-								) { routeArgs ->
+								) {
 							        CategoryCreatorScreenRoot(
 								        onCategoryCreated = { newCategoryId ->
 									        navigateBack()
@@ -365,7 +366,7 @@ class MainActivity : ComponentActivity() {
 							        metadata = ListDetailSceneStrategy.listPane(
 								        detailPlaceholder = { detailPlaceholder() }
 							        )
-						        ) { routeArgs ->
+						        ) {
 							        RecentLogsListScreenRoot(
 								        onNavigateLog = { noteId ->
 									        rootBackStack.add(

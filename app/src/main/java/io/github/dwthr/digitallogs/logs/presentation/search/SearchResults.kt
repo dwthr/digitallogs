@@ -25,7 +25,7 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -48,10 +48,10 @@ fun SearchResults(
 	contentPadding: PaddingValues = PaddingValues(0.dp),
 ) {
 	val hasPreviousSearchQuery by remember(previousSearchQuery) {
-		derivedStateOf { previousSearchQuery.isEmpty() }
+		computedStateOf { previousSearchQuery.isEmpty() }
 	}
 	val logSearchResultIsEmpty by remember(logSearchResult) {
-		derivedStateOf { logSearchResult.isEmpty() }
+		computedStateOf { logSearchResult.isEmpty() }
 	}
 
 	val startContentPadding = contentPadding.calculateStartPadding(LocalLayoutDirection.current)

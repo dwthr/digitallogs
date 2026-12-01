@@ -18,7 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -92,7 +92,7 @@ internal fun LogDetailsScreenRoot(
             AddTag -> {
                 var dropdownMenuExpanded by remember { mutableStateOf(true) }
                 val dropdownVisible by remember(dropdownMenuExpanded, state.loadState.addTagsFilterResults) {
-                    derivedStateOf {
+                    computedStateOf {
                         dropdownMenuExpanded && state.loadState.addTagsFilterResults.isNotEmpty()
                     }
                 }

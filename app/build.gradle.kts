@@ -21,15 +21,17 @@ val keystoreProperties = Properties().apply {
 android {
     namespace = "io.github.dwthr.digitallogs"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
         applicationId = "io.github.dwthr.digitallogs"
         minSdk = 30
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -127,7 +129,6 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.navigation.compose)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.androidx.constraintlayout.compose)
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.compose.adaptive.navigation3)
     debugImplementation(libs.androidx.compose.ui.tooling)

@@ -54,7 +54,7 @@ fun ChipSection(
         }
         Spacer(modifier = Modifier.padding(top = 12.dp))
 
-        FlowRow(
+        FlowRow( //TODO: Switch to flexbox
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
                 .fillMaxWidth()

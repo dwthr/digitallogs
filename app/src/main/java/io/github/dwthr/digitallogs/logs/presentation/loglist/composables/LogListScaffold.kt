@@ -24,6 +24,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -53,8 +54,8 @@ internal fun LogListScaffold(
 	loadingContent: @Composable (PaddingValues) -> Unit,
 	content: @Composable (PaddingValues, Color) -> Unit
 ) {
-	val editToolbarVisible by remember(state.selectedLogs.isEmpty()) { derivedStateOf { state.selectedLogs.isNotEmpty() } }
-	val detailsButtonVisible by remember(state.selectedLogs.size) { derivedStateOf { state.selectedLogs.size == 1 } }
+	val editToolbarVisible by remember(state.selectedLogs) { computedStateOf { state.selectedLogs.isNotEmpty() } }
+	val detailsButtonVisible by remember(state.selectedLogs) { computedStateOf { state.selectedLogs.size == 1 } }
 
 	val isSinglePane = ScenePaneLayout.isSinglePane()
 	val backgroundColor = if (isSinglePane) MaterialTheme.colorScheme.surfaceDim else
@@ -151,7 +152,7 @@ internal fun LogListScaffold(
 		containerColor = backgroundColor,
 		topBar = {
 			val collapsedFractionCutoff = 0.35f
-			val topAppBarIsCollapsed by remember { derivedStateOf {
+			val topAppBarIsCollapsed by remember { computedStateOf {
 				scrollBehavior.state.collapsedFraction > collapsedFractionCutoff
 			} }
 			val alphaValue by remember(scrollBehavior.state.collapsedFraction) {

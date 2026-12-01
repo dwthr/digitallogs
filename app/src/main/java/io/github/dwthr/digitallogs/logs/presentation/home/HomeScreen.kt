@@ -49,7 +49,7 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -141,10 +141,10 @@ private fun HomeScreen(
 ){
     val scrollState = rememberScrollState()
     val dropdownExpanded by remember(state.autocompleteOptions) {
-        derivedStateOf { state.autocompleteOptions.isNotEmpty() }
+        computedStateOf { state.autocompleteOptions.isNotEmpty() }
     }
-    val editToolbarVisible by remember(state.selectedCategories) { derivedStateOf { state.selectedCategories.isNotEmpty() } }
-    val isDetailsVisible by remember(state.selectedCategories) { derivedStateOf { state.selectedCategories.size == 1 } }
+    val editToolbarVisible by remember(state.selectedCategories) { computedStateOf { state.selectedCategories.isNotEmpty() } }
+    val isDetailsVisible by remember(state.selectedCategories) { computedStateOf { state.selectedCategories.size == 1 } }
     val sheetState = rememberBottomSheetState(SheetValue.Hidden)
 
     val searchBarState = rememberSearchBarState()
@@ -276,18 +276,14 @@ private fun HomeScreen(
                         modifier = Modifier
                             .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable)
                             .onPreviewKeyEvent { keyEvent ->
-                                if (keyEvent.type == KeyEventType.KeyDown) {
-                                    when (keyEvent.key) {
-                                        Key.Backspace -> {
-                                            onEvent(HomeEvent.OnSearchBackspace)
-                                            false
-                                        }
+	                            keyEvent.type == KeyEventType.KeyDown && when (keyEvent.key) {
+		                            Key.Backspace -> {
+			                            onEvent(HomeEvent.OnSearchBackspace)
+			                            false
+		                            }
 
-                                        else -> false
-                                    }
-                                } else {
-                                    false
-                                }
+		                            else -> false
+	                            }
                             }
                     )
                     ExposedDropdownMenu(
